@@ -43,7 +43,19 @@ public class Paciente {
     @Column(length = 500)
     private String observacoes;
 
+    private Integer saturacaoOxigenio;
+
+    private Integer frequenciaCardiaca;
+
+    private Double temperatura;
+
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false)
+    @Builder.Default
+    private TipoAlarme tipoAlarme = TipoAlarme.NORMAL;
+
+    @Column(nullable = false)
+    @Builder.Default
     private boolean ativo = true;
 
     @PrePersist
@@ -51,6 +63,9 @@ public class Paciente {
     private void calcularFaixaEtaria() {
         if (dataNascimento != null) {
             this.faixaEtaria = FaixaEtaria.calcular(dataNascimento);
+        }
+        if (tipoAlarme == null) {
+            this.tipoAlarme = TipoAlarme.NORMAL;
         }
     }
 }

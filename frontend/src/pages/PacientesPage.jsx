@@ -6,6 +6,19 @@ import { Badge } from '../components/ui/Badge';
 import { StatCard, Card } from '../components/ui/Card';
 
 const FAIXA_TYPE = { LACTENTE: 'lactente', CRIANCA: 'crianca', ADOLESCENTE: 'adolescente' };
+const ALARMES = ['NORMAL', 'SATURACAO', 'CARDIACO', 'TEMPERATURA', 'EQUIPAMENTO'];
+
+const ALARME_LABEL = {
+  NORMAL: 'Normal',
+  SATURACAO: 'Saturacao',
+  CARDIACO: 'Cardiaco',
+  TEMPERATURA: 'Temperatura',
+  EQUIPAMENTO: 'Equipamento',
+};
+
+function numberOrNull(value) {
+  return value === '' || value === null || value === undefined ? null : Number(value);
+}
 
 function PacienteForm({ onSave, onCancel, initial = {} }) {
   const [form, setForm] = useState({
@@ -13,34 +26,73 @@ function PacienteForm({ onSave, onCancel, initial = {} }) {
     numeroLeito: initial.numeroLeito || '',
     dataNascimento: initial.dataNascimento || '',
     observacoes: initial.observacoes || '',
+    saturacaoOxigenio: initial.saturacaoOxigenio ?? '',
+    frequenciaCardiaca: initial.frequenciaCardiaca ?? '',
+    temperatura: initial.temperatura ?? '',
+    tipoAlarme: initial.tipoAlarme || 'NORMAL',
   });
 
-  function set(field, val) { setForm((f) => ({ ...f, [field]: val })); }
+  function set(field, val) {
+    setForm((f) => ({ ...f, [field]: val }));
+  }
+
+  function submit() {
+    onSave({
+      ...form,
+      saturacaoOxigenio: numberOrNull(form.saturacaoOxigenio),
+      frequenciaCardiaca: numberOrNull(form.frequenciaCardiaca),
+      temperatura: numberOrNull(form.temperatura),
+    });
+  }
+
+  const inputStyle = { width: '100%', padding: '7px 10px', border: '1px solid var(--color-border)', borderRadius: 6 };
+  const labelStyle = { fontSize: 11, color: 'var(--color-text-muted)', display: 'block', marginBottom: 3 };
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-      {[
-        { label: 'Nome completo', field: 'nomeCompleto', type: 'text' },
-        { label: 'Número do leito', field: 'numeroLeito', type: 'text' },
-        { label: 'Data de nascimento', field: 'dataNascimento', type: 'date' },
-      ].map(({ label, field, type }) => (
-        <div key={field}>
-          <label style={{ fontSize: 11, color: 'var(--color-text-muted)', display: 'block', marginBottom: 3 }}>{label}</label>
-          <input
-            type={type}
-            value={form[field]}
-            onChange={(e) => set(field, e.target.value)}
-            style={{ width: '100%', padding: '7px 10px', border: '1px solid var(--color-border)', borderRadius: 6 }}
-          />
+      <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 0.8fr 1fr', gap: 10 }}>
+        <div>
+          <label style={labelStyle}>Nome completo</label>
+          <input type="text" value={form.nomeCompleto} onChange={(e) => set('nomeCompleto', e.target.value)} style={inputStyle} />
         </div>
-      ))}
+        <div>
+          <label style={labelStyle}>Leito</label>
+          <input type="text" value={form.numeroLeito} onChange={(e) => set('numeroLeito', e.target.value)} style={inputStyle} />
+        </div>
+        <div>
+          <label style={labelStyle}>Data de nascimento</label>
+          <input type="date" value={form.dataNascimento} onChange={(e) => set('dataNascimento', e.target.value)} style={inputStyle} />
+        </div>
+      </div>
+
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10 }}>
+        <div>
+          <label style={labelStyle}>SpO2 (%)</label>
+          <input type="number" value={form.saturacaoOxigenio} onChange={(e) => set('saturacaoOxigenio', e.target.value)} style={inputStyle} />
+        </div>
+        <div>
+          <label style={labelStyle}>FC</label>
+          <input type="number" value={form.frequenciaCardiaca} onChange={(e) => set('frequenciaCardiaca', e.target.value)} style={inputStyle} />
+        </div>
+        <div>
+          <label style={labelStyle}>Temperatura</label>
+          <input type="number" step="0.1" value={form.temperatura} onChange={(e) => set('temperatura', e.target.value)} style={inputStyle} />
+        </div>
+        <div>
+          <label style={labelStyle}>Tipo de alarme</label>
+          <select value={form.tipoAlarme} onChange={(e) => set('tipoAlarme', e.target.value)} style={inputStyle}>
+            {ALARMES.map((tipo) => <option key={tipo} value={tipo}>{ALARME_LABEL[tipo]}</option>)}
+          </select>
+        </div>
+      </div>
+
       <div>
-        <label style={{ fontSize: 11, color: 'var(--color-text-muted)', display: 'block', marginBottom: 3 }}>Observações</label>
+        <label style={labelStyle}>Observacoes</label>
         <textarea
           value={form.observacoes}
           onChange={(e) => set('observacoes', e.target.value)}
           rows={2}
-          style={{ width: '100%', padding: '7px 10px', border: '1px solid var(--color-border)', borderRadius: 6, resize: 'vertical' }}
+          style={{ ...inputStyle, resize: 'vertical' }}
         />
       </div>
       <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
@@ -48,8 +100,8 @@ function PacienteForm({ onSave, onCancel, initial = {} }) {
           Cancelar
         </button>
         <button
-          onClick={() => onSave(form)}
-          style={{ padding: '7px 14px', border: 'none', borderRadius: 6, background: 'var(--color-primary)', color: '#fff', fontWeight: 500 }}
+          onClick={submit}
+          style={{ padding: '7px 14px', border: 'none', borderRadius: 6, background: 'var(--color-primary)', color: '#fff', fontWeight: 600 }}
         >
           Salvar
         </button>
@@ -60,63 +112,71 @@ function PacienteForm({ onSave, onCancel, initial = {} }) {
 
 export default function PacientesPage() {
   const { can } = useAuth();
-  const canWrite = can('prescricoes'); // médico
+  const canWrite = can('prescricoes');
   const qc = useQueryClient();
   const [showForm, setShowForm] = useState(false);
+  const [editing, setEditing] = useState(null);
 
   const { data: pacientes = [], isLoading } = useQuery({
     queryKey: ['pacientes'],
     queryFn: pacientesApi.listar,
   });
 
-  const criar = useMutation({
-    mutationFn: pacientesApi.criar,
-    onSuccess: () => { qc.invalidateQueries(['pacientes']); setShowForm(false); },
+  const salvar = useMutation({
+    mutationFn: (data) => data.id ? pacientesApi.atualizar(data.id, data) : pacientesApi.criar(data),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['pacientes'] });
+      qc.invalidateQueries({ queryKey: ['monitoramento'] });
+      setShowForm(false);
+      setEditing(null);
+    },
   });
 
   const inativar = useMutation({
     mutationFn: pacientesApi.inativar,
-    onSuccess: () => qc.invalidateQueries(['pacientes']),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['pacientes'] });
+      qc.invalidateQueries({ queryKey: ['monitoramento'] });
+    },
   });
 
-  const alertas = pacientes.filter((p) => p.faixaEtaria === 'LACTENTE').length;
+  const alertas = pacientes.filter((p) => p.tipoAlarme && p.tipoAlarme !== 'NORMAL').length;
 
   return (
     <div>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
         <div>
-          <h1 style={{ fontSize: 20, fontWeight: 700 }}>Pacientes internados</h1>
-          <p style={{ color: 'var(--color-text-muted)', fontSize: 13 }}>UTI Pediátrica — leitos ativos</p>
+          <h1 style={{ fontSize: 20, fontWeight: 700 }}>CRUD de pacientes</h1>
+          <p style={{ color: 'var(--color-text-muted)', fontSize: 13 }}>Cadastro, sinais vitais e classificacao de alarmes.</p>
         </div>
         {canWrite && (
           <button
-            onClick={() => setShowForm(true)}
-            style={{ padding: '8px 14px', background: 'var(--color-primary)', color: '#fff', border: 'none', borderRadius: 8, fontWeight: 500 }}
+            onClick={() => { setEditing(null); setShowForm(true); }}
+            style={{ padding: '8px 14px', background: 'var(--color-primary)', color: '#fff', border: 'none', borderRadius: 8, fontWeight: 600 }}
           >
-            + Novo paciente
+            Novo paciente
           </button>
         )}
       </div>
 
-      {/* Stats */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10, marginBottom: '1.25rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 10, marginBottom: '1.25rem' }}>
         <StatCard label="Total internados" value={pacientes.length} />
-        <StatCard label="Lactentes" value={pacientes.filter(p => p.faixaEtaria === 'LACTENTE').length} />
+        <StatCard label="Lactentes" value={pacientes.filter((p) => p.faixaEtaria === 'LACTENTE').length} />
+        <StatCard label="Saturacao baixa" value={pacientes.filter((p) => Number(p.saturacaoOxigenio) < 93).length} />
         <StatCard label="Alertas" value={alertas} accent={alertas > 0 ? 'var(--color-danger)' : undefined} />
       </div>
 
-      {/* Form modal */}
-      {showForm && (
+      {(showForm || editing) && (
         <Card style={{ marginBottom: '1rem' }}>
-          <h3 style={{ marginBottom: 12, fontWeight: 600 }}>Novo paciente</h3>
+          <h3 style={{ marginBottom: 12, fontWeight: 700 }}>{editing ? 'Editar paciente' : 'Novo paciente'}</h3>
           <PacienteForm
-            onSave={(data) => criar.mutate(data)}
-            onCancel={() => setShowForm(false)}
+            initial={editing || {}}
+            onSave={(data) => salvar.mutate({ ...editing, ...data })}
+            onCancel={() => { setShowForm(false); setEditing(null); }}
           />
         </Card>
       )}
 
-      {/* Lista */}
       {isLoading ? (
         <p style={{ color: 'var(--color-text-muted)' }}>Carregando...</p>
       ) : (
@@ -126,24 +186,36 @@ export default function PacientesPage() {
               <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12 }}>
                 <div style={{ flex: 1 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-                    <span style={{ fontWeight: 600 }}>{p.nomeCompleto}</span>
+                    <span style={{ fontWeight: 700 }}>{p.nomeCompleto}</span>
                     <Badge type={FAIXA_TYPE[p.faixaEtaria]}>{p.faixaEtaria}</Badge>
+                    <Badge type={p.tipoAlarme === 'NORMAL' ? 'normal' : 'alerta'}>{ALARME_LABEL[p.tipoAlarme] || p.tipoAlarme}</Badge>
                   </div>
-                  <div style={{ fontSize: 12, color: 'var(--color-text-muted)', display: 'flex', gap: 12 }}>
-                    <span>🛏 Leito {p.numeroLeito}</span>
-                    <span>📅 Nasc. {p.dataNascimento}</span>
+                  <div style={{ fontSize: 12, color: 'var(--color-text-muted)', display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+                    <span>Leito {p.numeroLeito}</span>
+                    <span>Nasc. {p.dataNascimento}</span>
+                    <span>SpO2 {p.saturacaoOxigenio ?? '--'}%</span>
+                    <span>FC {p.frequenciaCardiaca ?? '--'}</span>
+                    <span>Temp. {p.temperatura ?? '--'} C</span>
                   </div>
                   {p.observacoes && (
                     <p style={{ fontSize: 12, color: 'var(--color-text-muted)', marginTop: 6 }}>{p.observacoes}</p>
                   )}
                 </div>
                 {canWrite && (
-                  <button
-                    onClick={() => { if (confirm('Inativar paciente?')) inativar.mutate(p.id); }}
-                    style={{ padding: '4px 10px', fontSize: 11, border: '1px solid var(--color-border)', borderRadius: 6, background: 'transparent', color: 'var(--color-danger)' }}
-                  >
-                    Inativar
-                  </button>
+                  <div style={{ display: 'flex', gap: 8 }}>
+                    <button
+                      onClick={() => { setEditing(p); setShowForm(false); }}
+                      style={{ padding: '4px 10px', fontSize: 11, border: '1px solid var(--color-border)', borderRadius: 6, background: 'transparent' }}
+                    >
+                      Editar
+                    </button>
+                    <button
+                      onClick={() => { if (confirm('Inativar paciente?')) inativar.mutate(p.id); }}
+                      style={{ padding: '4px 10px', fontSize: 11, border: '1px solid var(--color-border)', borderRadius: 6, background: 'transparent', color: 'var(--color-danger)' }}
+                    >
+                      Inativar
+                    </button>
+                  </div>
                 )}
               </div>
             </Card>

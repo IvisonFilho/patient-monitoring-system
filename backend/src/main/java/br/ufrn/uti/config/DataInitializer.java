@@ -21,11 +21,13 @@ public class DataInitializer implements CommandLineRunner {
 
     private final UsuarioRepository usuarioRepository;
     private final PacienteRepository pacienteRepository;
+    private final LeitoRepository leitoRepository;
     private final PasswordEncoder encoder;
 
     @Override
     public void run(String... args) {
         criarUsuarios();
+        criarLeitos();
         criarPacientes();
         log.info("=== Dados de desenvolvimento inicializados ===");
         log.info("Usuários: dr.lucas / enf.carla / coord.renata — senha: 'senha123'");
@@ -56,6 +58,10 @@ public class DataInitializer implements CommandLineRunner {
             .numeroLeito("L-01")
             .dataNascimento(LocalDate.of(2024, 3, 10))
             .observacoes("Prematura, 34 semanas. Monitoramento contínuo.")
+            .saturacaoOxigenio(89)
+            .frequenciaCardiaca(158)
+            .temperatura(37.8)
+            .tipoAlarme(TipoAlarme.SATURACAO)
             .ativo(true).build());
 
         // Criança (2–12 anos)
@@ -64,6 +70,10 @@ public class DataInitializer implements CommandLineRunner {
             .numeroLeito("L-04")
             .dataNascimento(LocalDate.of(2018, 7, 22))
             .observacoes("Pneumonia bacteriana. SpO₂ em queda.")
+            .saturacaoOxigenio(92)
+            .frequenciaCardiaca(134)
+            .temperatura(38.7)
+            .tipoAlarme(TipoAlarme.TEMPERATURA)
             .ativo(true).build());
 
         // Adolescente (12–18 anos)
@@ -72,6 +82,34 @@ public class DataInitializer implements CommandLineRunner {
             .numeroLeito("L-07")
             .dataNascimento(LocalDate.of(2009, 1, 15))
             .observacoes("Pós-operatório de apendicectomia. Estável.")
+            .saturacaoOxigenio(97)
+            .frequenciaCardiaca(88)
+            .temperatura(36.8)
+            .tipoAlarme(TipoAlarme.NORMAL)
             .ativo(true).build());
+    }
+
+    private void criarLeitos() {
+        if (leitoRepository.count() > 0) return;
+
+        leitoRepository.save(Leito.builder()
+            .numero("L-01").setor("UTI Pediatrica").status(StatusLeito.OCUPADO)
+            .observacoes("Monitor multiparametrico ativo").ativo(true).build());
+
+        leitoRepository.save(Leito.builder()
+            .numero("L-04").setor("UTI Pediatrica").status(StatusLeito.OCUPADO)
+            .observacoes("Oxigenoterapia em acompanhamento").ativo(true).build());
+
+        leitoRepository.save(Leito.builder()
+            .numero("L-07").setor("UTI Pediatrica").status(StatusLeito.OCUPADO)
+            .observacoes("Paciente estavel").ativo(true).build());
+
+        leitoRepository.save(Leito.builder()
+            .numero("L-09").setor("UTI Pediatrica").status(StatusLeito.DISPONIVEL)
+            .observacoes("Pronto para admissao").ativo(true).build());
+
+        leitoRepository.save(Leito.builder()
+            .numero("L-10").setor("UTI Pediatrica").status(StatusLeito.MANUTENCAO)
+            .observacoes("Sensor de oximetria em manutencao").ativo(true).build());
     }
 }

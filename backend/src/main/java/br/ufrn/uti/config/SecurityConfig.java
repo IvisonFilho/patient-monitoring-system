@@ -45,6 +45,8 @@ public class SecurityConfig {
 
                 // Todos os profissionais autenticados
                 .requestMatchers("/api/pacientes/**").authenticated()
+                .requestMatchers("/api/leitos/**").authenticated()
+                .requestMatchers("/api/monitoramento/**").authenticated()
 
                 // Médico: prescrições e evolução clínica
                 .requestMatchers("/api/prescricoes/**").hasRole("MEDICO")

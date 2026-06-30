@@ -2,16 +2,18 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 
 const NAV = [
-  { to: '/app/pacientes',   label: 'Pacientes',       modulo: 'pacientes',   icon: '👥' },
-  { to: '/app/prescricoes', label: 'Prescrições',     modulo: 'prescricoes', icon: '📋' },
-  { to: '/app/evolucao',    label: 'Evolução Clínica',modulo: 'evolucao',    icon: '📝' },
-  { to: '/app/insumos',     label: 'Insumos',         modulo: 'insumos',     icon: '📦' },
-  { to: '/app/assistencia', label: 'Assistência',     modulo: 'assistencia', icon: '🩺' },
-  { to: '/app/supervisao',  label: 'Supervisão',      modulo: 'supervisao',  icon: '📊' },
+  { to: '/app/monitoramento', label: 'Monitoramento', modulo: 'monitoramento', icon: 'M' },
+  { to: '/app/pacientes', label: 'Pacientes', modulo: 'pacientes', icon: 'P' },
+  { to: '/app/leitos', label: 'Leitos', modulo: 'leitos', icon: 'L' },
+  { to: '/app/prescricoes', label: 'Prescricoes', modulo: 'prescricoes', icon: 'Rx' },
+  { to: '/app/evolucao', label: 'Evolucao', modulo: 'evolucao', icon: 'Ev' },
+  { to: '/app/insumos', label: 'Insumos', modulo: 'insumos', icon: 'In' },
+  { to: '/app/assistencia', label: 'Assistencia', modulo: 'assistencia', icon: 'As' },
+  { to: '/app/supervisao', label: 'Supervisao', modulo: 'supervisao', icon: 'Su' },
 ];
 
 const PERFIL_LABEL = {
-  MEDICO: 'Médico',
+  MEDICO: 'Medico',
   ENFERMEIRO: 'Enfermeiro',
   COORDENADOR: 'Coordenador',
 };
@@ -32,15 +34,13 @@ export function Sidebar() {
       display: 'flex', flexDirection: 'column',
       minHeight: '100vh', flexShrink: 0,
     }}>
-      {/* Logo */}
       <div style={{ padding: '1.25rem 1rem', borderBottom: '1px solid var(--color-border)' }}>
         <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--color-primary)', display: 'flex', alignItems: 'center', gap: 6 }}>
-          ❤️ UTI Pediátrica
+          UTI Pediatrica
         </div>
-        <div style={{ fontSize: 11, color: 'var(--color-text-faint)', marginTop: 2 }}>UFRN · DIM0518</div>
+        <div style={{ fontSize: 11, color: 'var(--color-text-faint)', marginTop: 2 }}>UFRN - DIM0518</div>
       </div>
 
-      {/* Usuário */}
       <div style={{ padding: '0.75rem 1rem', borderBottom: '1px solid var(--color-border)' }}>
         <div style={{ fontWeight: 500, fontSize: 13 }}>{user?.nomeCompleto}</div>
         <div style={{
@@ -55,9 +55,8 @@ export function Sidebar() {
         </div>
       </div>
 
-      {/* Nav */}
       <nav style={{ flex: 1, padding: '0.5rem 0.5rem' }}>
-        <div style={{ fontSize: 10, color: 'var(--color-text-faint)', padding: '6px 8px 4px', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+        <div style={{ fontSize: 10, color: 'var(--color-text-faint)', padding: '6px 8px 4px', textTransform: 'uppercase', letterSpacing: 0 }}>
           Menu
         </div>
         {NAV.map(({ to, label, modulo, icon }) => {
@@ -79,15 +78,26 @@ export function Sidebar() {
                 fontWeight: isActive && allowed ? 500 : 400,
               })}
             >
-              <span>{icon}</span>
+              <span style={{
+                width: 22,
+                minWidth: 22,
+                height: 22,
+                borderRadius: 6,
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontSize: 10,
+                fontWeight: 700,
+                background: allowed ? 'var(--color-primary-light)' : '#f1f5f9',
+                color: allowed ? 'var(--color-primary)' : 'var(--color-text-faint)',
+              }}>{icon}</span>
               <span style={{ flex: 1 }}>{label}</span>
-              {!allowed && <span style={{ fontSize: 10, color: 'var(--color-text-faint)' }}>🔒</span>}
+              {!allowed && <span style={{ fontSize: 10, color: 'var(--color-text-faint)' }}>bloq.</span>}
             </NavLink>
           );
         })}
       </nav>
 
-      {/* Logout */}
       <div style={{ padding: '0.75rem', borderTop: '1px solid var(--color-border)' }}>
         <button
           onClick={handleLogout}
@@ -97,7 +107,7 @@ export function Sidebar() {
             color: 'var(--color-text-muted)', fontSize: 13, textAlign: 'left',
           }}
         >
-          🚪 Sair
+          Sair
         </button>
       </div>
     </aside>

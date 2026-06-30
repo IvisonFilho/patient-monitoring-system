@@ -15,6 +15,18 @@ export const pacientesApi = {
   inativar: (id) => api.delete(`/api/pacientes/${id}`),
 };
 
+export const leitosApi = {
+  listar: () => api.get('/api/leitos').then((r) => r.data),
+  buscar: (id) => api.get(`/api/leitos/${id}`).then((r) => r.data),
+  criar: (data) => api.post('/api/leitos', data).then((r) => r.data),
+  atualizar: (id, data) => api.put(`/api/leitos/${id}`, data).then((r) => r.data),
+  inativar: (id) => api.delete(`/api/leitos/${id}`),
+};
+
+export const monitoramentoApi = {
+  painel: () => api.get('/api/monitoramento').then((r) => r.data),
+};
+
 // ─── Médico ──────────────────────────────────────────────────────────────────
 export const prescricoesApi = {
   listar: () => api.get('/api/prescricoes').then((r) => r.data),

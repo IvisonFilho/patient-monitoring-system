@@ -26,5 +26,6 @@ public class Usuario {
     private PerfilAcesso perfil;
 
     @Column(nullable = false)
+    @Builder.Default
     private boolean ativo = true;
 }

@@ -1,9 +1,9 @@
 import { useAuthStore } from '../store/authStore';
 
 const PERFIL_ROLES = {
-  MEDICO: ['pacientes', 'prescricoes', 'evolucao'],
-  ENFERMEIRO: ['pacientes', 'insumos', 'assistencia'],
-  COORDENADOR: ['pacientes', 'supervisao'],
+  MEDICO: ['monitoramento', 'pacientes', 'leitos', 'prescricoes', 'evolucao'],
+  ENFERMEIRO: ['monitoramento', 'pacientes', 'leitos', 'insumos', 'assistencia'],
+  COORDENADOR: ['monitoramento', 'pacientes', 'leitos', 'supervisao'],
 };
 
 export function useAuth() {

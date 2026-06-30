@@ -2,6 +2,7 @@ package br.ufrn.uti.service;
 
 import br.ufrn.uti.dto.PacienteDTO;
 import br.ufrn.uti.entity.Paciente;
+import br.ufrn.uti.entity.TipoAlarme;
 import br.ufrn.uti.repository.PacienteRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -33,6 +34,10 @@ public class PacienteService {
                 .numeroLeito(dto.getNumeroLeito())
                 .dataNascimento(dto.getDataNascimento())
                 .observacoes(dto.getObservacoes())
+                .saturacaoOxigenio(dto.getSaturacaoOxigenio())
+                .frequenciaCardiaca(dto.getFrequenciaCardiaca())
+                .temperatura(dto.getTemperatura())
+                .tipoAlarme(dto.getTipoAlarme() == null ? TipoAlarme.NORMAL : dto.getTipoAlarme())
                 .ativo(true)
                 .build();
         // faixaEtaria calculada automaticamente via @PrePersist
@@ -46,6 +51,10 @@ public class PacienteService {
         p.setNumeroLeito(dto.getNumeroLeito());
         p.setDataNascimento(dto.getDataNascimento());
         p.setObservacoes(dto.getObservacoes());
+        p.setSaturacaoOxigenio(dto.getSaturacaoOxigenio());
+        p.setFrequenciaCardiaca(dto.getFrequenciaCardiaca());
+        p.setTemperatura(dto.getTemperatura());
+        p.setTipoAlarme(dto.getTipoAlarme() == null ? TipoAlarme.NORMAL : dto.getTipoAlarme());
         return toDTO(pacienteRepository.save(p));
     }
 
@@ -64,6 +73,10 @@ public class PacienteService {
                 .dataNascimento(p.getDataNascimento())
                 .faixaEtaria(p.getFaixaEtaria())
                 .observacoes(p.getObservacoes())
+                .saturacaoOxigenio(p.getSaturacaoOxigenio())
+                .frequenciaCardiaca(p.getFrequenciaCardiaca())
+                .temperatura(p.getTemperatura())
+                .tipoAlarme(p.getTipoAlarme())
                 .build();
     }
 }

@@ -3,6 +3,8 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AppLayout } from './components/layout/AppLayout';
 import LoginPage from './pages/LoginPage';
 import PacientesPage from './pages/PacientesPage';
+import MonitoramentoPage from './pages/MonitoramentoPage';
+import LeitosPage from './pages/LeitosPage';
 import {
   PrescricoesPage, EvolucaoPage,
   InsumosPage, AssistenciaPage, SupervisaoPage,
@@ -19,8 +21,10 @@ export default function App() {
         <Routes>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/app" element={<AppLayout />}>
-            <Route index element={<Navigate to="pacientes" replace />} />
+            <Route index element={<Navigate to="monitoramento" replace />} />
+            <Route path="monitoramento" element={<MonitoramentoPage />} />
             <Route path="pacientes"   element={<PacientesPage />} />
+            <Route path="leitos"      element={<LeitosPage />} />
             <Route path="prescricoes" element={<PrescricoesPage />} />
             <Route path="evolucao"    element={<EvolucaoPage />} />
             <Route path="insumos"     element={<InsumosPage />} />

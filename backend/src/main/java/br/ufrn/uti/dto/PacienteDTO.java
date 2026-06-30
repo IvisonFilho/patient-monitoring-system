@@ -1,6 +1,7 @@
 package br.ufrn.uti.dto;
 
 import br.ufrn.uti.entity.FaixaEtaria;
+import br.ufrn.uti.entity.TipoAlarme;
 import jakarta.validation.constraints.*;
 import lombok.*;
 
@@ -23,4 +24,9 @@ public class PacienteDTO {
     private FaixaEtaria faixaEtaria;
 
     private String observacoes;
+
+    private Integer saturacaoOxigenio;
+    private Integer frequenciaCardiaca;
+    private Double temperatura;
+    private TipoAlarme tipoAlarme;
 }
