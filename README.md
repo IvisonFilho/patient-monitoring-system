@@ -4,9 +4,23 @@
 ```
 uti-monorepo/
 ├── backend/    → Spring Boot 3.2 (Java 17) — API REST + JWT
-├── frontend/   → React 18 + Vite + Zustand + React Query
+├── frontend/   → React 19 + Vite + Zustand + React Query (Interface Premium Dark Mode)
 └── docs/       → diagramas e documentação
 ```
+
+---
+
+## 🎨 Novidades da Interface (Modo Escuro Premium)
+
+O front-end do sistema foi totalmente reformulado para oferecer uma experiência profissional inspirada em centrais de telemetria médica e painéis clínicos reais. As melhorias incluem:
+
+* **Modo Escuro Clínico (Dark Mode):** Paleta de cores baseada em tons profundos de azul/cinza (`#070a12`), minimizando a fadiga visual do profissional de saúde em turnos noturnos.
+* **Tipografia Moderna:** Interface configurada com a fonte **Plus Jakarta Sans** (Google Fonts) para máxima clareza e visual premium.
+* **Micro-animações de Telemetria:** Indicadores visuais de batimento/sinal pulsante (verde para paciente estável e vermelho oscilante para alertas ativos).
+* **Vitas de Telemetria Coloridos:** Exibição de sinais vitais organizados em sub-painéis individuais com as cores de telemetria padrão (SpO2 em ciano brilhante, FC em verde menta, Temperatura em laranja).
+* **Ícones Vetoriais (SVG):** Navegação redesenhada com ícones em vetor dinâmicos substituindo siglas estáticas, além de logotipo em formato de curva ECG.
+* **Formulários Escuros Calibrados:** Caixas de entrada (input, select, textarea) e botões estilizados de forma consistente para manter contraste e acessibilidade.
+* **Badges Translúcidos:** Emblemas de status e faixa etária com cores translúcidas de opacidade suave, proporcionando melhor integração visual.
 
 ---
 
@@ -64,15 +78,15 @@ frontend/src/
 ├── components/
 │   ├── layout/
 │   │   ├── AppLayout.jsx  ← rota protegida + Outlet
-│   │   └── Sidebar.jsx    ← nav com bloqueio por perfil
+│   │   └── Sidebar.jsx    ← nav com ícones SVG e bloqueio por perfil
 │   └── ui/
-│       ├── Badge.jsx
-│       ├── Card.jsx
+│       ├── Badge.jsx      ← badges com cores translúcidas dark
+│       ├── Card.jsx       ← cards estilizados com transições suaves
 │       └── AccessDenied.jsx
 ├── hooks/
 │   └── useAuth.js       ← perfil + can(modulo)
 ├── pages/
-│   ├── LoginPage.jsx
+│   ├── LoginPage.jsx    ← login premium com glow radial e logo ECG
 │   ├── PacientesPage.jsx
 │   └── PerfilPages.jsx  ← Prescrições, Evolução, Insumos, etc.
 ├── store/
