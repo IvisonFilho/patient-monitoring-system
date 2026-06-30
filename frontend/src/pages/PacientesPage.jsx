@@ -45,7 +45,15 @@ function PacienteForm({ onSave, onCancel, initial = {} }) {
     });
   }
 
-  const inputStyle = { width: '100%', padding: '7px 10px', border: '1px solid var(--color-border)', borderRadius: 6 };
+  const inputStyle = {
+    width: '100%',
+    padding: '7px 10px',
+    border: '1px solid var(--color-border)',
+    borderRadius: 6,
+    background: 'var(--color-bg)',
+    color: 'var(--color-text)',
+    outline: 'none',
+  };
   const labelStyle = { fontSize: 11, color: 'var(--color-text-muted)', display: 'block', marginBottom: 3 };
 
   return (
@@ -87,7 +95,7 @@ function PacienteForm({ onSave, onCancel, initial = {} }) {
       </div>
 
       <div>
-        <label style={labelStyle}>Observacoes</label>
+        <label style={labelStyle}>Observações</label>
         <textarea
           value={form.observacoes}
           onChange={(e) => set('observacoes', e.target.value)}
@@ -96,12 +104,12 @@ function PacienteForm({ onSave, onCancel, initial = {} }) {
         />
       </div>
       <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
-        <button onClick={onCancel} style={{ padding: '7px 14px', border: '1px solid var(--color-border)', borderRadius: 6, background: 'transparent' }}>
+        <button onClick={onCancel} style={{ padding: '7px 14px', border: '1px solid var(--color-border)', borderRadius: 6, background: 'transparent', color: 'var(--color-text-muted)' }}>
           Cancelar
         </button>
         <button
           onClick={submit}
-          style={{ padding: '7px 14px', border: 'none', borderRadius: 6, background: 'var(--color-primary)', color: '#fff', fontWeight: 600 }}
+          style={{ padding: '7px 14px', border: 'none', borderRadius: 6, background: 'var(--color-primary)', color: '#070a12', fontWeight: 700 }}
         >
           Salvar
         </button>
@@ -205,13 +213,13 @@ export default function PacientesPage() {
                   <div style={{ display: 'flex', gap: 8 }}>
                     <button
                       onClick={() => { setEditing(p); setShowForm(false); }}
-                      style={{ padding: '4px 10px', fontSize: 11, border: '1px solid var(--color-border)', borderRadius: 6, background: 'transparent' }}
+                      style={{ padding: '4px 10px', fontSize: 11, border: '1px solid var(--color-border)', borderRadius: 6, background: 'var(--color-bg)', color: 'var(--color-text-muted)' }}
                     >
                       Editar
                     </button>
                     <button
                       onClick={() => { if (confirm('Inativar paciente?')) inativar.mutate(p.id); }}
-                      style={{ padding: '4px 10px', fontSize: 11, border: '1px solid var(--color-border)', borderRadius: 6, background: 'transparent', color: 'var(--color-danger)' }}
+                      style={{ padding: '4px 10px', fontSize: 11, border: '1px solid var(--color-border)', borderRadius: 6, background: 'var(--color-bg)', color: 'var(--color-danger)' }}
                     >
                       Inativar
                     </button>

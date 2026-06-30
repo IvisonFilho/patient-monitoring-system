@@ -1,16 +1,16 @@
 const VARIANTS = {
-  medico:      { bg: '#eff6ff', color: '#1e40af', label: 'Médico' },
-  enfermeiro:  { bg: '#f0fdf4', color: '#166534', label: 'Enfermeiro' },
-  coordenador: { bg: '#fef3c7', color: '#92400e', label: 'Coordenador' },
-  lactente:    { bg: '#fdf2f8', color: '#831843', label: 'Lactente' },
-  crianca:     { bg: '#eff6ff', color: '#1e40af', label: 'Criança' },
-  adolescente: { bg: '#f0fdf4', color: '#166534', label: 'Adolescente' },
-  alerta:      { bg: '#fef2f2', color: '#991b1b', label: 'Alerta' },
-  normal:      { bg: '#f0fdf4', color: '#166534', label: 'Normal' },
+  medico:      { bg: 'var(--color-primary-light)', color: 'var(--color-primary)', label: 'Médico' },
+  enfermeiro:  { bg: 'var(--color-success-light)', color: 'var(--color-success)', label: 'Enfermeiro' },
+  coordenador: { bg: 'var(--color-warning-light)', color: 'var(--color-warning)', label: 'Coordenador' },
+  lactente:    { bg: 'rgba(244, 63, 94, 0.14)', color: '#fb7185', label: 'Lactente' },
+  crianca:     { bg: 'rgba(56, 189, 248, 0.14)', color: '#38bdf8', label: 'Criança' },
+  adolescente: { bg: 'rgba(168, 85, 247, 0.14)', color: '#c084fc', label: 'Adolescente' },
+  alerta:      { bg: 'var(--color-danger-light)', color: 'var(--color-danger)', label: 'Alerta' },
+  normal:      { bg: 'var(--color-success-light)', color: 'var(--color-success)', label: 'Normal' },
 };
 
 export function Badge({ type, children }) {
-  const v = VARIANTS[type?.toLowerCase()] || { bg: '#f1f5f9', color: '#475569' };
+  const v = VARIANTS[type?.toLowerCase()] || { bg: 'rgba(255, 255, 255, 0.08)', color: 'var(--color-text-muted)' };
   return (
     <span style={{
       background: v.bg,

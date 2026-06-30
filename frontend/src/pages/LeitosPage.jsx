@@ -17,7 +17,7 @@ const STATUS_LABEL = {
 function LeitoForm({ initial = {}, onSave, onCancel }) {
   const [form, setForm] = useState({
     numero: initial.numero || '',
-    setor: initial.setor || 'UTI Pediatrica',
+    setor: initial.setor || 'UTI Pediátrica',
     status: initial.status || 'DISPONIVEL',
     observacoes: initial.observacoes || '',
   });
@@ -26,15 +26,27 @@ function LeitoForm({ initial = {}, onSave, onCancel }) {
     setForm((prev) => ({ ...prev, [field]: value }));
   }
 
+  const inputStyle = {
+    display: 'block',
+    width: '100%',
+    marginTop: 3,
+    padding: '7px 10px',
+    border: '1px solid var(--color-border)',
+    borderRadius: 6,
+    background: 'var(--color-bg)',
+    color: 'var(--color-text)',
+    outline: 'none',
+  };
+
   return (
     <div style={{ display: 'grid', gap: 10 }}>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.4fr 1fr', gap: 10 }}>
         <label style={{ fontSize: 11, color: 'var(--color-text-muted)' }}>
-          Numero
+          Número
           <input
             value={form.numero}
             onChange={(e) => set('numero', e.target.value)}
-            style={{ display: 'block', width: '100%', marginTop: 3, padding: '7px 10px', border: '1px solid var(--color-border)', borderRadius: 6 }}
+            style={inputStyle}
           />
         </label>
         <label style={{ fontSize: 11, color: 'var(--color-text-muted)' }}>
@@ -42,7 +54,7 @@ function LeitoForm({ initial = {}, onSave, onCancel }) {
           <input
             value={form.setor}
             onChange={(e) => set('setor', e.target.value)}
-            style={{ display: 'block', width: '100%', marginTop: 3, padding: '7px 10px', border: '1px solid var(--color-border)', borderRadius: 6 }}
+            style={inputStyle}
           />
         </label>
         <label style={{ fontSize: 11, color: 'var(--color-text-muted)' }}>
@@ -50,26 +62,26 @@ function LeitoForm({ initial = {}, onSave, onCancel }) {
           <select
             value={form.status}
             onChange={(e) => set('status', e.target.value)}
-            style={{ display: 'block', width: '100%', marginTop: 3, padding: '7px 10px', border: '1px solid var(--color-border)', borderRadius: 6 }}
+            style={inputStyle}
           >
             {STATUS.map((status) => <option key={status} value={status}>{STATUS_LABEL[status]}</option>)}
           </select>
         </label>
       </div>
       <label style={{ fontSize: 11, color: 'var(--color-text-muted)' }}>
-        Observacoes
+        Observações
         <textarea
           value={form.observacoes}
           onChange={(e) => set('observacoes', e.target.value)}
           rows={2}
-          style={{ display: 'block', width: '100%', marginTop: 3, padding: '7px 10px', border: '1px solid var(--color-border)', borderRadius: 6, resize: 'vertical' }}
+          style={{ ...inputStyle, resize: 'vertical' }}
         />
       </label>
       <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
-        <button onClick={onCancel} style={{ padding: '7px 14px', border: '1px solid var(--color-border)', borderRadius: 6, background: 'transparent' }}>
+        <button onClick={onCancel} style={{ padding: '7px 14px', border: '1px solid var(--color-border)', borderRadius: 6, background: 'transparent', color: 'var(--color-text-muted)' }}>
           Cancelar
         </button>
-        <button onClick={() => onSave(form)} style={{ padding: '7px 14px', border: 'none', borderRadius: 6, background: 'var(--color-primary)', color: '#fff', fontWeight: 600 }}>
+        <button onClick={() => onSave(form)} style={{ padding: '7px 14px', border: 'none', borderRadius: 6, background: 'var(--color-primary)', color: '#070a12', fontWeight: 700 }}>
           Salvar
         </button>
       </div>
@@ -168,13 +180,13 @@ export default function LeitosPage() {
                 <div style={{ display: 'flex', gap: 8 }}>
                   <button
                     onClick={() => { setEditing(leito); setShowForm(false); }}
-                    style={{ padding: '5px 10px', border: '1px solid var(--color-border)', borderRadius: 6, background: 'transparent', fontSize: 12 }}
+                    style={{ padding: '5px 10px', border: '1px solid var(--color-border)', borderRadius: 6, background: 'var(--color-bg)', color: 'var(--color-text-muted)', fontSize: 12 }}
                   >
                     Editar
                   </button>
                   <button
                     onClick={() => { if (confirm('Inativar leito?')) inativar.mutate(leito.id); }}
-                    style={{ padding: '5px 10px', border: '1px solid var(--color-border)', borderRadius: 6, background: 'transparent', color: 'var(--color-danger)', fontSize: 12 }}
+                    style={{ padding: '5px 10px', border: '1px solid var(--color-border)', borderRadius: 6, background: 'var(--color-bg)', color: 'var(--color-danger)', fontSize: 12 }}
                   >
                     Inativar
                   </button>
